@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meniul de arome ELFLIQ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#e9ebf0;--ink:#12141c;--card:#fff;--mute:#5d6272;--line:#cfd3dd;--a:#d81b60;--b:#ff9a8a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f15;--ink:#eef0f6;--card:#161923;--mute:#9aa0b4;--line:#2a2f3f;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:48px 0 32px}
+.hero h1{font-size:clamp(42px,7vw,80px);font-weight:800;letter-spacing:-.02em}
+.lead{max-width:46ch;color:var(--mute);font-size:18px}
+.stage{display:grid;place-items:end center;aspect-ratio:1/1.05;border-radius:6px;background:radial-gradient(circle at 50% 40%,var(--a),transparent 70%),var(--card);border:1px solid var(--line);overflow:hidden;padding-bottom:6%}
+.stage svg{height:88%;filter:drop-shadow(0 20px 18px rgba(0,0,0,.35))}
+.name{font:800 28px Fraunces,Georgia,serif;margin-top:22px}
+.tag{display:inline-block;margin-left:8px;padding:2px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:600;vertical-align:middle}
+.desc{max-width:50ch;margin:8px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:8px 16px;font:600 14px Figtree,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fixed{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:600;font-size:14px;color:var(--mute)}
+.order{margin-top:14px;border:0;border-radius:4px;padding:13px 22px;font:600 15px Figtree,sans-serif;background:var(--a);color:#fff;cursor:pointer}
+.chip:focus-visible,.card:focus-visible,.order:focus-visible,.gate button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+.ord{margin-top:16px;display:grid;gap:8px;max-width:420px}
+.ord h3{font-size:18px;font-weight:600}
+.ord input{padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);font:400 16px Figtree,sans-serif}
+.ord input:focus-visible{outline:3px solid var(--a);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.order.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+a.order{display:block;text-align:center;text-decoration:none;margin-top:0}
+#ferr{color:#c62828;font-size:14px;min-height:1.2em;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding-bottom:48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer;overflow:hidden;transition:border-color .2s}
+.card:hover{border-color:var(--a)}
+.card .img{display:grid;place-items:end center;height:230px;background:radial-gradient(circle at 50% 45%,var(--c),transparent 72%);padding-bottom:10px}
+.card .img svg{height:92%}
+.card .t{padding:14px 16px 18px}
+.card h3{font-size:19px;font-weight:600}
+.card small{color:var(--mute);display:block;margin-top:6px;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+.gate{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px}
+.gate div{max-width:420px}
+.gate h2{font-size:42px;margin-bottom:12px}
+.gate button{touch-action:manipulation;margin:8px 6px 0;border:0;border-radius:4px;padding:12px 24px;font:600 16px Figtree,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.gate button.no{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hide{display:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.stage{order:-1;max-width:340px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.scene{position:relative;width:100%;height:100%;container-type:size;display:grid;place-items:end center}.scene i{position:absolute;font-style:normal;z-index:1;line-height:1}.scene svg{position:relative;z-index:2;height:90%}
+.cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:7;border:0;border-radius:99px;padding:14px 22px;background:var(--ink);color:var(--bg);font:600 16px Figtree,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.cart{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.55);display:grid;place-items:end center}
+.cartbar.hide,.cart.hide{display:none}
+.cin{background:var(--bg);width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:18px 20px calc(20px + env(safe-area-inset-bottom,0px));border-radius:14px 14px 0 0}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.line{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line small{display:block;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.total{font:600 20px Figtree,sans-serif;margin:14px 0}
+.sel{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.addc{display:block;width:calc(100% - 28px);margin:0 14px 14px;padding:10px;font-size:14px}
+#mb{width:100%;min-height:90px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);font:14px Figtree,sans-serif;padding:8px}
+#mb.hide{display:none}
+footer{padding-bottom:96px}
+.thin{border:0;border-top:1px solid var(--line);margin:22px 0 0;height:0}
+.thin.wide{margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+<div><h2 id="gt">Ai 18 ani împliniți?</h2>
+<p>Acest site prezintă produse cu nicotină și este destinat doar adulților.</p>
+<button id="yes" type="button" onclick="document.getElementById('gate').style.display='none'">Da, am 18+</button><button class="no" id="no" type="button" onclick="document.getElementById('msg').style.display='block'">Nu</button>
+<p id="msg" class="hide">Ne pare rău, accesul nu este permis.</p></div>
+</div>
+
+<main class="wrap">
+<section class="hero">
+<div>
+<h1>Meniul de arome</h1>
+<p class="lead">32 de lichide cu săruri de nicotină, toate în sticle de 30 ml (250 lei). Sticla de 10 ml (110 lei) se comandă la cerere.</p>
+<hr class="thin">
+<div class="name"><span id="fname"></span><span class="tag" id="fcat"></span></div>
+<p class="desc" id="fdesc"></p>
+<div class="row" role="group" aria-label="Mărime sticlă" id="sz"></div>
+<div class="row" style="margin-top:8px"><span class="fixed">Nicotină: 5 mg/ml</span></div>
+<button class="order" id="add" type="button">Adaugă în coș</button>
+<p class="note" id="onote"></p>
+</div>
+<div class="stage" id="stage"></div>
+</section>
+
+<hr class="thin wide">
+<div class="bar">
+<div class="row" role="group" aria-label="Filtrează după tip" id="filters"></div>
+<span id="count" style="color:var(--mute)"></span>
+</div>
+<section class="grid" id="grid" aria-live="polite"></section>
+</main>
+
+<footer><div class="wrap">Proiect de design independent, neafiliat cu Elf Bar. Imaginile sunt ilustrații, nu fotografii de produs. Nicotina creează dependență. Produs interzis minorilor.</div></footer>
+
+<button class="cartbar hide" id="cb" type="button">Coșul meu · <span id="cn">0</span> · <b id="ct">0</b> lei</button>
+<aside class="cart hide" id="cart" role="dialog" aria-label="Coșul meu"><div class="cin">
+<div class="chead"><h2>Coșul meu</h2><button class="chip" id="cx" type="button">Închide</button></div>
+<div id="items"></div>
+<p class="total">Total: <b id="tot">0 lei</b></p>
+<div class="ord"><h3>Datele tale pentru comandă</h3>
+<div class="two"><input id="fn" placeholder="Nume" autocomplete="family-name" aria-label="Nume"><input id="ln" placeholder="Prenume" autocomplete="given-name" aria-label="Prenume"></div>
+<input id="ph" type="tel" placeholder="Număr de telefon" autocomplete="tel" aria-label="Număr de telefon">
+<p id="ferr" role="alert"></p>
+<a class="order" id="tg" href="#" target="_blank" rel="noopener">Trimite comanda pe Telegram</a>
+<textarea id="mb" class="hide" readonly aria-label="Mesaj comandă"></textarea>
+<p class="note" style="margin-top:0">Vânzătorul primește comanda și numărul tău, apoi te sună pentru confirmare.</p></div>
+</div></aside>
+<script>
+var F=[
+["Blueberry Sour Raspberry","Fructe","#3b4cca","#e0408a","Afine coapte și zmeură, cu o notă acidulată care taie dulceața și lasă un final proaspăt.",["🫐", "🫐", "🍓"]],
+["Strawberry Kiwi","Fructe","#ff4d6d","#9ad04b","Căpșuni dulci la început, kiwi verde și ușor acrișor la final. Echilibrat, fără răcoare.",["🍓", "🥝", "🍓"]],
+["Watermelon","Fructe","#ff5c7a","#3ccf7a","Pepene roșu suculent și răcoritor, cu dulceață ușoară.",["🍉", "🍉", "🍉"]],
+["Blue Razz Lemonade","Fructe","#1e88e5","#7be0ff","Limonadă răcoritoare cu zmeură albastră: acrișor, dulce și foarte proaspăt.",["🫐", "🍋", "🧊"]],
+["Pink Lemonade","Fructe","#ff6fa5","#ffd1e3","Limonadă roz cu fructe de pădure, ușor dulce, cu un final acidulat.",["🍋", "🍓", "🍋"]],
+["Blueberry","Fructe","#3f51b5","#9fa8da","Afine coapte, gust simplu și curat, fără alte arome.",["🫐", "🫐", "🫐"]],
+["Cherry","Fructe","#b71c1c","#ff7a7a","Cireașă dulce și intensă, cu un ușor gust de bomboană.",["🍒", "🍒", "🍒"]],
+["Grape","Fructe","#6a1b9a","#d1a3ff","Struguri negri dulci și plini, un gust echilibrat și îndrăzneț.",["🍇", "🍇", "🍇"]],
+["Sour Apple","Fructe","#6cbf1a","#d7f59a","Măr verde tăios și acrișor, cu dulceață ușoară.",["🍏", "🍏", "🍋"]],
+["Kiwi Passionfruit Guava","Fructe","#8bc34a","#ff9ecb","Kiwi, fructul pasiunii și guava: tropical, suculent și acrișor.",["🥝", "🥭", "🥝"]],
+["Lemon Lime","Fructe","#c6e000","#fff9a8","Lămâie și lime: acrișor, tăios și proaspăt.",["🍋", "🍋", "🍏"]],
+["Pink Grapefruit","Fructe","#ff6f61","#ffd3c2","Grepfrut roz, acrișor și ușor amărui, răcoritor.",["🍊", "🍑", "🍊"]],
+["Apple Peach","Fructe","#8bc34a","#ffab91","Măr verde crocant și piersică suculentă.",["🍎", "🍑", "🍏"]],
+["Blueberry Raspberry","Fructe","#3949ab","#f06292","Afine și zmeură, un mix dulce de fructe de pădure.",["🫐", "🍓", "🫐"]],
+["Strawberry Ice","Ice","#ff4d6d","#ffc2cf","Căpșuni dulci și suculente, urmate de un val rece, moderat, la expirație.",["🍓", "❄️", "🍓"]],
+["Strawberry Raspberry Cherry Ice","Ice","#d81b60","#ff9a8a","Trei fructe roșii intense, căpșună, zmeură și cireașă, cu răcoare pe final.",["🍓", "🍒", "❄️"]],
+["Elfbull Ice","Ice","#1ea7f2","#bfe9ff","Inspirat din băuturile energizante: dulce‑acrișor, cu o notă ușor metalică și gheață la final.",["⚡", "🥤", "❄️"]],
+["Pineapple Ice","Ice","#f0b400","#c8f0ff","Ananas suculent și tropical, cu un final rece.",["🍍", "❄️", "🍍"]],
+["Peach Ice","Ice","#ff9a6b","#ffe0cc","Piersică suculentă și delicată, cu un final mentolat rece.",["🍑", "❄️", "🍑"]],
+["Mr Blue","Ice","#283593","#80deea","Afine, mure și zmeură, cu răcoare.",["🫐", "🧊", "🍇"]],
+["Pina Colada","Dulce","#e8a800","#fff0b8","Ananas dulce și cocos cremos, un gust rotund de cocktail tropical, fără răcoare.",["🍍", "🥥", "🍹"]],
+["Gami","Dulce","#d63cb0","#7c4dff","Bomboane gumate dulci‑acrișoare, cu gust de fructe mixte. Intens și jucăuș.",["🍬", "🍭", "🍬"]],
+["Strawberry Snoow","Dulce","#f06292","#fff1f5","Căpșuni cu înghețată cremoasă de vanilie.",["🍓", "🍦", "🍓"]],
+["Cola","Băuturi","#4e2a1e","#d08a5a","Cola clasică, acidulată, ca la sticlă.",["🥤", "🧊", "🥤"]],
+["Cherry Cola","Băuturi","#8e1b2d","#4e2a1e","Cola cu cireașă dulce, un gust cunoscut și plin.",["🍒", "🥤", "🍒"]],
+["Fizzy Cherry","Băuturi","#c2185b","#ffcdd2","Cireașă acidulată, cu senzație de băutură carbogazoasă.",["🍒", "🫧", "🍒"]],
+["Spearmint","Mentă","#22a597","#c4eee8","Mentă verde curată și proaspătă, fără dulceață pronunțată.",["🌿", "🍃", "🌿"]],
+["Ocean Mint","Mentă","#0288d1","#b3ecff","Mentă foarte rece și proaspătă, cu un final curat.",["🌊", "🌿", "🧊"]],
+["Very Menthol","Mentă","#00838f","#b2ebf2","Mentol intens și foarte rece, pentru cine vrea răcoare puternică.",["🧊", "❄️", "🧊"]],
+["Blackcurrant Aniseed","Clasic","#5a1a9a","#22083f","Coacăze negre profunde cu o notă de anason. Gust matur, mai puțin dulce.",["🍇", "⭐", "🍇"]],
+["Snoow Tobacco","Clasic","#8d5a2b","#e0c49a","Tutun neted și ușor dulce, gust clasic.",["🍂", "🍁", "🍂"]],
+["Tobacco","Clasic","#7a4a22","#d8b98a","Tutun clasic, neted, fără aromă dulce.",["🍂", "🍁", "🍂"]]
+];
+var cur=1,cat="Toate",size=30;
+var P={30:250,10:110},C=[];
+function add(i,z){var k=C.find(function(x){return x.i===i&&x.s===z});if(k)k.q++;else C.push({i:i,s:z,q:1});upd()}
+function upd(){var n=0,t=0,el=document.getElementById("items");C.forEach(function(x){n+=x.q;t+=x.q*P[x.s]});
+document.getElementById("cn").textContent=n;document.getElementById("ct").textContent=t;document.getElementById("tot").textContent=t+" lei";
+document.getElementById("cb").classList.toggle("hide",n===0);
+el.innerHTML=C.length?"":"<p>Coșul este gol. Adaugă arome din meniu.</p>";
+C.forEach(function(x,idx){var d=document.createElement("div");d.className="line";d.innerHTML='<div><b>'+F[x.i][0]+'</b><small>'+x.s+' ml · '+P[x.s]+' lei</small></div><div class="qty"><button type="button" aria-label="Scade">−</button><span>'+x.q+'</span><button type="button" aria-label="Crește">+</button></div><b>'+x.q*P[x.s]+' lei</b>';
+var bs=d.querySelectorAll("button");bs[0].onclick=function(){x.q--;if(x.q<1)C.splice(idx,1);upd()};bs[1].onclick=function(){x.q++;upd()};el.appendChild(d)})}
+document.getElementById("add").onclick=function(){add(cur,size);var a=this;a.textContent="Adăugat în coș ✓";setTimeout(function(){a.textContent="Adaugă în coș · "+P[size]+" lei"},900)};
+document.getElementById("cb").onclick=function(){document.getElementById("cart").classList.remove("hide")};
+document.getElementById("cx").onclick=function(){document.getElementById("cart").classList.add("hide")};
+
+function lines(n){var w=n.split(" "),o=[],l="";w.forEach(function(x){if(l&&(l+" "+x).length>11){o.push(l);l=x}else l=l?l+" "+x:x});o.push(l);return o}
+function bottle(i,s){var f=F[i],id="g"+i+"_"+s,t=s===10?'translate(21 75) scale(.7)':'',E=f[5],L=lines(f[0]).map(function(x,k){return '<text x="70" y="'+(178+k*12)+'" font-size="10" text-anchor="middle" font-family="Georgia,serif" font-weight="700" fill="#12141c">'+x+'</text>'}).join("");
+return '<div class="scene"><i style="left:5%;top:8%;font-size:20cqh;transform:rotate(-16deg)">'+E[0]+'</i><i style="right:4%;top:22%;font-size:25cqh;transform:rotate(14deg)">'+E[1]+'</i><i style="left:10%;bottom:8%;font-size:17cqh;transform:rotate(10deg)">'+E[2]+'</i><svg viewBox="0 0 140 260" role="img" aria-label="Sticlă '+f[0]+' '+s+' ml"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+f[3]+'"/><stop offset="1" stop-color="'+f[2]+'"/></linearGradient></defs><g transform="'+t+'"><rect x="58" y="4" width="24" height="14" rx="4" fill="#15171d"/><rect x="50" y="16" width="40" height="30" rx="7" fill="#15171d"/><path d="M58 20v22M65 20v22M72 20v22M79 20v22" stroke="#2c2f39" stroke-width="2"/><rect x="46" y="44" width="48" height="10" rx="3" fill="#d4af37"/><path d="M30 86Q30 62 52 58H88Q110 62 110 86V232Q110 244 98 244H42Q30 244 30 232Z" fill="url(#'+id+')" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/><rect x="34" y="108" width="72" height="124" rx="8" fill="#fffdf8"/><rect x="34" y="108" width="72" height="10" rx="5" fill="'+f[2]+'"/><circle cx="70" cy="140" r="21" fill="'+f[2]+'" fill-opacity=".16"/><text x="70" y="150" font-size="26" text-anchor="middle">'+E[0]+'</text>'+L+'<line x1="46" y1="214" x2="94" y2="214" stroke="#12141c" stroke-opacity=".25"/><text x="70" y="225" font-size="8" text-anchor="middle" font-family="sans-serif" fill="#12141c">'+s+' ml · 5 mg/ml</text><rect x="36" y="70" width="6" height="160" rx="3" fill="#fff" fill-opacity=".35"/></g></svg></div>';}
+function show(i){cur=i;var f=F[i];var r=document.documentElement.style;r.setProperty("--a",f[2]);r.setProperty("--b",f[3]);
+document.getElementById("stage").innerHTML=bottle(i,size);
+document.getElementById("fname").textContent=f[0];
+document.getElementById("fcat").textContent=f[1];
+document.getElementById("fdesc").textContent="Gust: "+f[4];
+document.getElementById("onote").textContent=size===10?"Sticla de 10 ml se comandă la cerere.":"Mărimea standard: 30 ml.";document.getElementById("add").textContent="Adaugă în coș · "+P[size]+" lei"}
+function chips(el,list,val,fn,fmt){el.innerHTML="";list.forEach(function(x){var b=document.createElement("button");b.className="chip";b.textContent=fmt?fmt(x):x;b.setAttribute("aria-pressed",x===val);b.onclick=function(){fn(x)};el.appendChild(b)})}
+function draw(){chips(document.getElementById("filters"),["Toate","Fructe","Ice","Dulce","Băuturi","Mentă","Clasic"],cat,function(c){cat=c;draw()});
+chips(document.getElementById("sz"),[30,10],size,function(s){size=s;draw();show(cur)},function(x){return x===30?"30 ml · 250 lei":"10 ml (la cerere) · 110 lei"});
+var g=document.getElementById("grid");g.innerHTML="";var n=0;
+F.forEach(function(f,i){if(cat!=="Toate"&&f[1]!==cat)return;n++;var b=document.createElement("div");b.className="card";
+b.innerHTML='<button type="button" class="sel"><div class="img" style="--c:'+f[2]+'">'+bottle(i,30)+'</div><div class="t"><h3>'+f[0]+'</h3><small>'+f[4]+'</small></div></button><button type="button" class="order addc">Adaugă · '+P[30]+' lei</button>';
+b.querySelector(".sel").onclick=function(){show(i);window.scrollTo({top:0,behavior:"smooth"})};
+b.querySelector(".addc").onclick=function(){add(i,30)};g.appendChild(b)});
+document.getElementById("count").textContent=n+" arome"}
+var SELLER="37361022026";
+function mk(){var a=document.getElementById("fn").value.trim(),b=document.getElementById("ln").value.trim(),p=document.getElementById("ph").value.trim(),e=document.getElementById("ferr");e.style.color="#c62828";if(!C.length){e.textContent="Coșul este gol.";return null}if(!a||!b||p.replace(/\D/g,"").length<8){e.textContent="Completează numele, prenumele și un număr de telefon valid.";return null}e.textContent="";var t=0,L=C.map(function(x){t+=x.q*P[x.s];return "- "+F[x.i][0]+", "+x.s+" ml x"+x.q+" = "+x.q*P[x.s]+" lei"}).join("\n");return "Comanda noua:\n"+L+"\nTotal: "+t+" lei\nNicotina 5 mg/ml\nClient: "+a+" "+b+", tel: "+p+"\nVa rugam sunati pentru confirmare."}
+var TG="";
+document.getElementById("tg").onclick=function(e){var t=mk();if(!t){e.preventDefault();return}this.href=TG?"https://t.me/"+TG:"https://t.me/+"+SELLER;try{navigator.clipboard.writeText(t)}catch(x){}var q=document.getElementById("ferr"),mb=document.getElementById("mb");q.style.color="inherit";q.textContent="Mesajul este copiat. Lipește-l în chat și apasă Trimite. Dacă nu s-a copiat, copiază-l de mai jos.";mb.value=t;mb.classList.remove("hide")};
+document.getElementById("yes").onclick=function(){document.getElementById("gate").classList.add("hide")};
+document.getElementById("no").onclick=function(){document.getElementById("msg").classList.remove("hide")};
+draw();show(1);upd();
+</script>
+</body>
+</html>
